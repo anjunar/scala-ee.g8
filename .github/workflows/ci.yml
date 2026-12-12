@@ -1,0 +1,33 @@
+name: CI
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          path: scala-ee.g8
+          fetch-depth: 0
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: '25'
+      - uses: sbt/setup-sbt@v1
+      - name: Generate a project
+        run: |
+          git -C scala-ee.g8 switch -C master
+          mkdir work && cd work
+          sbt new "file://$GITHUB_WORKSPACE/scala-ee.g8" --name=trial
+      - name: Test the server, link the browser's program
+        working-directory: work/trial
+        run: sbt "server/testFull; client/fastLinkJS"

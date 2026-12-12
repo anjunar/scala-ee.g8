@@ -1,0 +1,40 @@
+# Tasks on Scala EE
+
+A server on the JVM and a page in the browser. Both use the same model and the same REST contract, written once.
+
+## Run it
+
+JDK 25 and sbt.
+
+```sh
+sbt "client/fastLinkJS; server/run"
+```
+
+Then open http://localhost:8080. Leave the title empty to see the model's constraint in the form. `PORT` and `HOST` in the
+environment change where the server listens; by default only this computer reaches it.
+
+`sbt server/test` starts the application on a free port and calls it through the contract.
+
+While you work, keep `sbt ~client/fastLinkJS` running in one terminal and `sbt server/run` in another: after a change to
+the page, reload the browser.
+
+## What is where
+
+| Module | Runs on | Contents |
+|---|---|---|
+| `shared` | JVM and browser | `Task`, the model with its constraints; `TasksApi`, the REST contract |
+| `server` | JVM | `TasksResource`, the contract implemented; `TaskStore`, a CDI bean that keeps the tasks in memory; `Server`, the start |
+| `client` | browser | `TaskList`, the page; `Client`, its start |
+
+`public/` holds `index.html` and, once linked, the browser's program in `public/js`.
+
+The server prints CDI's warning C301 about the `@Path` of `TasksApi`. It is expected: the browser's calls read that path,
+and the server's resource class declares its own.
+
+## Where to go next
+
+Each member of the family has a guide in its repository:
+[Property](https://github.com/anjunar/scala-ee-property), [Validation](https://github.com/anjunar/scala-ee-validation),
+[CDI](https://github.com/anjunar/scala-ee-cdi), [JAX-RS](https://github.com/anjunar/scala-ee-jax-rs),
+[JSON mapper](https://github.com/anjunar/scala-ee-json-mapper), [Servlet](https://github.com/anjunar/scala-ee-servlet),
+[UI](https://github.com/anjunar/scala-ee-ui).
