@@ -1,7 +1,6 @@
 package $package$
 
 import com.anjunar.scalaee.cdi.context.ApplicationScoped
-import com.anjunar.scalaee.rs.Path
 
 import scala.concurrent.Future
 
@@ -17,10 +16,7 @@ class TaskStore:
     task
   }
 
-/** The resource: the contract, implemented. The methods take their HTTP method and media types from the contract, the
-  * class names its own path. CDI gives it the store.
-  */
-@Path("/tasks")
+/** The resource: the contract's paths and media types, implemented. CDI gives it the store. */
 class TasksResource(store: TaskStore) extends TasksApi:
 
   override def list(): Future[Seq[Task]] = Future.successful(store.all)

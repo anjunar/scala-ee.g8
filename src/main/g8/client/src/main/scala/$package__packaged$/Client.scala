@@ -9,5 +9,5 @@ import org.scalajs.dom
 object Client:
   def main(args: Array[String]): Unit =
     val http  = ClientBuilder.newBuilder.register(JsonMapperFeature(JsonMapper.permitAll)).build()
-    val tasks = http.target("/api").proxy[TasksApi]
+    val tasks = http.target("/api").calls[TasksApi]
     UiBrowser.render(dom.document.getElementById("app"))(new TaskList(tasks))

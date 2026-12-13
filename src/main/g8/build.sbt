@@ -1,7 +1,7 @@
 import org.scalajs.linker.interface.ModuleKind
 
 val scala3  = "3.9.0"
-val scalaEe = "1.0.0"
+val scalaEe = "1.1.0"
 
 ThisBuild / scalaVersion := scala3
 ThisBuild / organization := "$organization$"
@@ -35,6 +35,7 @@ lazy val server = project
       ee("scala-ee-jax-rs-json-mapper"),
       ee("scala-ee-json-mapper-validation"),
       ee("scala-ee-validation-property"),
+      ee("scala-ee-jax-rs-testkit") % Test,
       "org.scalameta" %% "munit" % "1.2.0" % Test
     ),
     Compile / run / fork          := true,

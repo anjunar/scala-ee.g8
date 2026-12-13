@@ -22,7 +22,7 @@ Then open http://localhost:8080. It needs JDK 25 and sbt; sbt fetches everything
   [Servlet](https://github.com/anjunar/scala-ee-servlet) that serves it.
 - `client`: the page in [Scala EE UI](https://github.com/anjunar/scala-ee-ui), with a form that shows the model's
   constraints before anything is sent, and calls through the same trait.
-- A test that starts the application on a free port and calls it through the contract.
+- A test that assembles the application without a server and calls it through the contract.
 
 A larger application, with a database, sign-in, mail and pages rendered on the server, is
 [scala-ee-blog-projekt](https://github.com/anjunar/scala-ee-blog-projekt). It uses the family's 1.1 line, which is not

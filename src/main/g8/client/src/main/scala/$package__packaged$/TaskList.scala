@@ -1,6 +1,7 @@
 package $package$
 
 import com.anjunar.scalaee.property.ListProperty
+import com.anjunar.scalaee.rs.client.DeferredCalls
 import com.anjunar.scalaee.ui.dsl.DslLayer.render
 import com.anjunar.scalaee.ui.forms.Form.form
 import com.anjunar.scalaee.ui.forms.Input.input
@@ -18,14 +19,14 @@ import com.anjunar.scalaee.ui.statement.foreach
 import scala.concurrent.ExecutionContext
 
 /** The page: a form over a new task, and the list of the tasks the server keeps. */
-final class TaskList(tasks: TasksApi) extends ElementComponent:
+final class TaskList(tasks: DeferredCalls[TasksApi]) extends ElementComponent:
   val tagName = "main"
 
   private val shown = ListProperty[Task]()
 
   override def compose(): Unit =
     given ExecutionContext = environment.executionContext
-    tasks.list().foreach(shown.setAll)
+    tasks(_.list()).foreach(shown.setAll)
 
     render(this) {
       heading(1) { text("Tasks") {} }
@@ -40,7 +41,7 @@ final class TaskList(tasks: TasksApi) extends ElementComponent:
           if mounted.validate() then
             val task = new Task
             task.title.set(draft.title.get)
-            tasks.add(task).foreach { saved =>
+            tasks(_.add(task)).foreach { saved =>
               shown.add(saved)
               draft.title.set("")
               mounted.resetInteractionState()
