@@ -25,8 +25,8 @@ Then open http://localhost:8080. It needs JDK 25 and sbt; sbt fetches everything
 - A test that assembles the application without a server and calls it through the contract.
 
 A larger application, with a database, sign-in, mail and pages rendered on the server, is
-[scala-ee-blog-projekt](https://github.com/anjunar/scala-ee-blog-projekt). It uses the family's 1.1 line, which is not
-on Maven Central yet.
+[scala-ee-blog-projekt](https://github.com/anjunar/scala-ee-blog-projekt), also built from Maven Central. The
+[tutorial](https://docs.anjunar.com/en/tutorial) walks through it.
 
 ## Changing the template
 
