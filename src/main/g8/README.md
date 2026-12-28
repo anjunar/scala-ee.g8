@@ -37,6 +37,8 @@ Each member of the family has a guide in its repository:
 [Property](https://github.com/anjunar/scala-ee-property), [Validation](https://github.com/anjunar/scala-ee-validation),
 [CDI](https://github.com/anjunar/scala-ee-cdi), [JAX-RS](https://github.com/anjunar/scala-ee-jax-rs),
 [JSON mapper](https://github.com/anjunar/scala-ee-json-mapper), [Servlet](https://github.com/anjunar/scala-ee-servlet),
-[UI](https://github.com/anjunar/scala-ee-ui). For a database, sign-in, mail and web sockets there are
-[ORM](https://github.com/anjunar/scala-ee-orm), [Security](https://github.com/anjunar/scala-ee-security),
-[Mail](https://github.com/anjunar/scala-ee-mail) and [WebSocket](https://github.com/anjunar/scala-ee-websocket).
+[UI](https://github.com/anjunar/scala-ee-ui). For a database, sign-in, mail, web sockets and one transaction over
+database and mail there are [ORM](https://github.com/anjunar/scala-ee-orm),
+[Security](https://github.com/anjunar/scala-ee-security), [Mail](https://github.com/anjunar/scala-ee-mail),
+[WebSocket](https://github.com/anjunar/scala-ee-websocket) and
+[Transaction](https://github.com/anjunar/scala-ee-transaction).
