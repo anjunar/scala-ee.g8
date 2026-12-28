@@ -1,8 +1,8 @@
 # Scala EE template
 
 A [Giter8](https://www.foundweekends.org/giter8/) template for a first Scala EE application: a small list of tasks with a
-server on the JVM and a page in the browser. Both use the same model and the same REST contract. It is built from the
-released versions on Maven Central, so nothing has to be published locally.
+server on the JVM and a page in the browser. Both use the same model and the same REST contract. The 2.0
+template uses `2.0.0` dependencies and plugins from Maven Central.
 
 ```sh
 sbt new anjunar/scala-ee.g8
@@ -10,7 +10,7 @@ cd scala-ee-tasks
 sbt "client/fastLinkJS; server/run"
 ```
 
-Then open http://localhost:8080. It needs JDK 25 and sbt; sbt fetches everything else.
+Then open http://localhost:8080. It needs JDK 25, sbt and the Scala EE 2.0 artifacts.
 
 `sbt new` asks for a name, an organization and a package; press Enter three times to take the defaults.
 

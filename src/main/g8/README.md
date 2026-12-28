@@ -4,7 +4,7 @@ A server on the JVM and a page in the browser. Both use the same model and the s
 
 ## Run it
 
-JDK 25 and sbt.
+JDK 25, sbt and the Scala EE `2.0.0` artifacts.
 
 ```sh
 sbt "client/fastLinkJS; server/run"
